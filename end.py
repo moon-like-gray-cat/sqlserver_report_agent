@@ -23,11 +23,11 @@ def insert_sql_and_images(doc_path, ans):
         # --------------------------
         for paragraph in doc.paragraphs:
             if f"[{task_index}-sql]" in paragraph.text:
-                # 遍历段落中的每一个 Run（文本片段）
-                for run in paragraph.runs:
-                    if f"[{task_index}-sql]" in run.text:
-                        # 只替换该 Run 中的占位符，保留其他格式
-                        run.text = run.text.replace(f"[{task_index}-sql]", sql)
+                paragraph.clear()
+                new_run = paragraph.add_run()
+                new_run.text=sql #
+
+
 
         # --------------------------
         # 2. 插入前置图片 [n-img-before]
@@ -71,7 +71,7 @@ def insert_sql_and_images(doc_path, ans):
                         print(f"插入后置图片失败（任务 {task_index}，图片 {img}）：{e}")
 
     # 保存修改后的文档（不会覆盖原文件）
-    output_path = "../备份/updated_report.docx"
+    output_path = "./updated_report.docx"
     doc.save(output_path)
     print(f"报告已生成，保存为：{output_path}")
 # 调用处理函数
@@ -79,7 +79,7 @@ def insert_sql_and_images(doc_path, ans):
 
 def main():
     # 读取 ans 列表
-    ans = load_ans_from_file("../备份/ans.json")
+    ans = load_ans_from_file("./ans.json")
     insert_sql_and_images('./insert_test3.docx',ans)
 
 if __name__=='__main__':
