@@ -8,6 +8,8 @@
 ## 推荐的运行流程
 insert.py -> agent.py ->end.py
 
+执行前请打开ssms的执行窗口
+请注意在运行agent.py时不能使用鼠标和键盘
 
 
 ## 总体的流程
